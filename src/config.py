@@ -15,7 +15,7 @@ IMG_WIDTH = 224
 IMG_SIZE = (IMG_HEIGHT, IMG_WIDTH)
 BATCH_SIZE = 32
 
-# Clases del dataset (subcarpetas que tendrás en data/trashnet/)
+# Clases del dataset (subcarpetas en data/trashnet/)
 CLASS_NAMES = [
     "cardboard",
     "glass",
@@ -35,4 +35,3 @@ PATIENCE = 10  # early stopping
 # Nombre de archivo del modelo y mapeo de clases
 MODEL_FILENAME = "trashnet_mobilenetv2.keras"
 CLASS_MAPPING_FILENAME = "class_mapping.txt"
-

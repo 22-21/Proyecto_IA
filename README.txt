@@ -11,7 +11,7 @@ Estructura principal:
     - train.py
     - evaluate.py
 - models/           (se generará el modelo entrenado)
-- data/trashnet/    (debe contener subcarpetas: cardboard, glass, metal, paper, plastic, trash)
+- data/trashnet/    (subcarpetas: cardboard, glass, metal, paper, plastic, trash)
 - app.py            (aplicación web con Streamlit)
 
 Pasos básicos:

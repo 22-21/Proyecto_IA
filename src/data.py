@@ -3,7 +3,11 @@ import random
 from typing import List, Tuple
 
 import tensorflow as tf
+
 from .config import DATA_DIR, CLASS_NAMES, IMG_HEIGHT, IMG_WIDTH, BATCH_SIZE
+
+RANDOM_SEED = 42
+random.seed(RANDOM_SEED)
 
 
 def _get_filepaths_and_labels(
@@ -13,15 +17,22 @@ def _get_filepaths_and_labels(
     filepaths = []
     labels = []
 
+    missing_dirs = [cls for cls in class_names if not os.path.isdir(os.path.join(data_dir, cls))]
+    if missing_dirs:
+        raise FileNotFoundError(
+            f"Faltan carpetas de clase en {data_dir}: {', '.join(missing_dirs)}"
+        )
+
     for idx, class_name in enumerate(class_names):
         class_dir = os.path.join(data_dir, class_name)
-        if not os.path.isdir(class_dir):
-            raise FileNotFoundError(f"No se encontró la carpeta: {class_dir}")
 
         for fname in os.listdir(class_dir):
             if fname.lower().endswith((".jpg", ".jpeg", ".png")):
                 filepaths.append(os.path.join(class_dir, fname))
                 labels.append(idx)
+
+    if not filepaths:
+        raise ValueError(f"No se encontraron imágenes en {data_dir}")
 
     combined = list(zip(filepaths, labels))
     random.shuffle(combined)
@@ -32,17 +43,19 @@ def _get_filepaths_and_labels(
 
 def _preprocess_image(path: tf.Tensor, label: tf.Tensor):
     image = tf.io.read_file(path)
-    image = tf.image.decode_jpeg(image, channels=3)
+    image = tf.image.decode_image(image, channels=3, expand_animations=False)
+    image.set_shape((None, None, 3))
     image = tf.image.resize(image, [IMG_HEIGHT, IMG_WIDTH])
+    image = tf.cast(image, tf.float32)
     return image, label
 
 
 def _configure_dataset(ds: tf.data.Dataset, training: bool = False):
     AUTOTUNE = tf.data.AUTOTUNE
     if training:
-        ds = ds.shuffle(1000)
+        ds = ds.shuffle(1000, seed=RANDOM_SEED, reshuffle_each_iteration=True)
     ds = ds.map(_preprocess_image, num_parallel_calls=AUTOTUNE)
-    ds = ds.batch(BATCH_SIZE).prefetch(AUTOTUNE)
+    ds = ds.batch(BATCH_SIZE).cache().prefetch(AUTOTUNE)
     return ds
 
 

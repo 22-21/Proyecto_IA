@@ -1,8 +1,16 @@
 import os
+
 import matplotlib.pyplot as plt
 import tensorflow as tf
 
-from .config import MODEL_DIR, MODEL_FILENAME, CLASS_MAPPING_FILENAME, CLASS_NAMES, EPOCHS, PATIENCE
+from .config import (
+    MODEL_DIR,
+    MODEL_FILENAME,
+    CLASS_MAPPING_FILENAME,
+    CLASS_NAMES,
+    EPOCHS,
+    PATIENCE,
+)
 from .data import create_datasets
 from .model import build_model
 
@@ -40,9 +48,8 @@ def save_class_mapping(output_path):
     mapping_path = os.path.join(output_path, CLASS_MAPPING_FILENAME)
     with open(mapping_path, "w", encoding="utf-8") as f:
         for idx, name in enumerate(CLASS_NAMES):
-            # Escribimos algo como: 0:cardboard, 1:glass, etc.
-            f.write(f"{idx}:{name}\n")
-
+            f.write(f"{idx}:{name}
+")
 
 
 def main():
@@ -78,6 +85,7 @@ def main():
         train_ds,
         validation_data=val_ds,
         epochs=EPOCHS,
+        callbacks=callbacks,
     )
 
     print("Guardando gráficos de entrenamiento...")
@@ -90,13 +98,10 @@ def main():
     test_loss, test_acc = model.evaluate(test_ds)
     print(f"Test loss: {test_loss:.4f} | Test acc: {test_acc:.4f}")
 
-    # Guardar explícitamente el modelo entrenado
     model_path = os.path.join(MODEL_DIR, MODEL_FILENAME)
     model.save(model_path)
 
     print("Entrenamiento completo. Modelo guardado en:", model_path)
-
-    os.path.join(MODEL_DIR, MODEL_FILENAME)
 
 
 if __name__ == "__main__":

@@ -43,7 +43,7 @@ def main():
     plt.savefig(os.path.join(MODEL_DIR, "confusion_matrix.png"))
     plt.close()
 
-    print("Matriz de confusión guardada en models/confusion_matrix.png")
+    print("Matriz de confusi?n guardada en models/confusion_matrix.png")
 
 
 if __name__ == "__main__":
