@@ -48,8 +48,7 @@ def save_class_mapping(output_path):
     mapping_path = os.path.join(output_path, CLASS_MAPPING_FILENAME)
     with open(mapping_path, "w", encoding="utf-8") as f:
         for idx, name in enumerate(CLASS_NAMES):
-            f.write(f"{idx}:{name}
-")
+            f.write(f"{idx}:{name}")
 
 
 def main():
